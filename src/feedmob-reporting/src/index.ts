@@ -13,7 +13,7 @@ import { fetchDirectSpendsData, getInmobiReportIds, checkInmobiReportStatus, get
 // Create server instance
 const server = new McpServer({
   name: "feedmob-reporting",
-  version: "0.0.34",
+  version: "0.0.35",
   capabilities: {
     tools: {},
     prompts: {},
