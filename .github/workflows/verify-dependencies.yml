@@ -1,0 +1,67 @@
+name: Verify package dependencies
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.packages.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: packages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          matrix=$(node scripts/verify-dependencies.cjs matrix "$BASE_SHA")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: changes
+    if: fromJSON(needs.changes.outputs.matrix).include[0] != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch Direct Spend Visualizer build assets
+        if: matrix.packageDir == 'src/n8n-nodes-feedmob-direct-spend-visualizer'
+        uses: actions/checkout@v4
+        with:
+          repository: feed-mob/claude-code-marketplace
+          ref: f278b412964109e004a1612a48cbfd38c828e28b
+          sparse-checkout: plugins/direct-spend-visualizer
+          path: src/n8n-nodes-feedmob-direct-spend-visualizer/vendor/claude-code-marketplace
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install verification tools
+        env:
+          MANAGER: ${{ matrix.manager }}
+        run: |
+          tools=(semver@7.7.3)
+          if [[ "$MANAGER" == yarn ]]; then
+            tools+=(@yarnpkg/lockfile@1.1.0 yarn@1.22.22)
+          fi
+          npm install --prefix "$RUNNER_TEMP/dependency-tools" --no-save --no-package-lock --ignore-scripts --no-audit --no-fund "${tools[@]}"
+          echo "NODE_PATH=$RUNNER_TEMP/dependency-tools/node_modules" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/dependency-tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Verify ${{ matrix.packageDir }} (${{ matrix.manager }})
+        env:
+          MANAGER: ${{ matrix.manager }}
+          PACKAGE_DIR: ${{ matrix.packageDir }}
+        run: bash scripts/verify-package.sh "$MANAGER" "$PACKAGE_DIR"
