@@ -168,7 +168,7 @@ curl -fsSL https://raw.githubusercontent.com/feed-mob/fm-mcp-servers/main/script
 ```
 
 
-### Upgrading an existing npm installation
+### Upgrading an existing npm or Yarn Classic installation
 
 Install the new CLI version in the consumer project and commit its updated lockfile. The CLIs require Express 5.3 or later in the 5.x line because Express 5.3 requires `proxy-addr@^2.0.8`. Check the resolved tree after the upgrade, especially when the host also depends on Express or defines npm overrides.
 
@@ -188,7 +188,11 @@ Yarn Classic can retain separate Express versions after a CLI upgrade. Run `yarn
 }
 ```
 
-Run `yarn install`, review and commit the updated manifest and `yarn.lock`, and verify with `yarn install --frozen-lockfile` and `yarn why proxy-addr`.
+Run `yarn install` and inspect `yarn why proxy-addr` again. The CLI-scoped resolution covers the CLI's dependency tree. A host with its own `express@4.22.3` can still retain `proxy-addr@2.0.7` under Express 4. Its `~2.0.7` range accepts `2.0.8`.
+
+If another parent retains `2.0.7`, check its declared range. When every parent accepts `2.0.8`, replace the CLI-scoped entry with `"proxy-addr": "2.0.8"` in the consumer's `resolutions`. If a parent requires an incompatible version, upgrade that parent before applying a consumer-wide resolution.
+
+Run `yarn install` to update the lock. Verify a clean install with `yarn install --frozen-lockfile` and run `yarn why proxy-addr` to confirm every affected path resolves to a patched version. Commit the consumer's `package.json` and `yarn.lock` together.
 
 ## 🤝 Contributing
 
