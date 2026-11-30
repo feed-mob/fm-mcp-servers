@@ -194,6 +194,8 @@ If another parent retains `2.0.7`, check its declared range. When every parent a
 
 Run `yarn install` to update the lock. Verify a clean install with `yarn install --frozen-lockfile` and run `yarn why proxy-addr` to confirm every affected path resolves to a patched version. Commit the consumer's `package.json` and `yarn.lock` together.
 
+For IPLocate and GitHub Issues, also run `yarn why form-data`. If the old Axios dependency still resolves `form-data@4.0.5`, add `"@feedmob/iplocate/**/form-data": "4.0.6"` or `"@feedmob/github-issues/**/form-data": "4.0.6"` for the affected CLI. Update the lock, verify a frozen install, and check `yarn why form-data` again. If a different package owns a remaining vulnerable copy, update that parent separately.
+
 ## 🤝 Contributing
 
 We welcome contributions! Please feel free to submit a Pull Request.
