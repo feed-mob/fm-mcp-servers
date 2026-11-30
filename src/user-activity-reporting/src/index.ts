@@ -8,7 +8,7 @@ import * as api from './api.js';
 
 dotenv.config();
 
-const server = new McpServer({ name: 'user-activity-reporting', version: '0.0.4' });
+const server = new McpServer({ name: 'user-activity-reporting', version: '0.0.5' });
 
 const errMsg = (e: unknown) => e instanceof Error ? e.message : 'Unknown error';
 const errResp = (msg: string) => ({ content: [{ type: 'text' as const, text: `Error: ${msg}` }], isError: true });

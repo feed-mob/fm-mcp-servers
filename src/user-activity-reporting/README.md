@@ -56,6 +56,21 @@ npm run build    # Compile to dist/
 
 ## MCP Configuration
 
+### Publishing the security release
+
+An npm maintainer of `@feedmob/user-activity-reporting` must publish this package manually. Merging to `main` does not update the `npx` installation below. From `src/user-activity-reporting` in a clean checkout of the merged release commit, confirm `0.0.5` is unused with `npm view @feedmob/user-activity-reporting versions --json`. Then run:
+
+```bash
+npm ci
+npm run build
+npm pack --dry-run
+npm publish --access public
+```
+
+Verify `npm view @feedmob/user-activity-reporting@latest version` returns `0.0.5`. In an existing consumer project, install `@feedmob/user-activity-reporting@0.0.5` and use `npm ls express proxy-addr --all` to confirm the CLI resolves Express 5.3 or later in the 5.x line and patched `proxy-addr` (2.0.8 or later in the 2.x line).
+
+### Client setup
+
 ```json
 {
   "mcpServers": {

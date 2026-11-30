@@ -5,7 +5,8 @@ const { existsSync, mkdirSync } = require('fs');
 const { join } = require('path');
 
 const REPO_URL = 'https://github.com/feed-mob/claude-code-marketplace.git';
-const VENDOR_DIR = join(__dirname, '..', 'vendor');
+const ROOT_DIR = join(__dirname, '..');
+const VENDOR_DIR = join(ROOT_DIR, 'vendor');
 const TARGET_DIR = join(VENDOR_DIR, 'claude-code-marketplace');
 
 function run(command, args, options = {}) {
@@ -28,7 +29,10 @@ function ensureRepo() {
 }
 
 try {
-  ensureRepo();
+  const bundledSkill = join(ROOT_DIR, 'dist', 'vendor', 'claude-code-marketplace', 'plugins', 'direct-spend-visualizer', 'skills', 'SKILL.md');
+  if (!existsSync(bundledSkill) || existsSync(join(ROOT_DIR, 'tsconfig.json'))) {
+    ensureRepo();
+  }
   console.log(`[setup-plugin] Ready: ${TARGET_DIR}`);
 } catch (error) {
   console.error('[setup-plugin] Failed to prepare plugin repository:', error.message);

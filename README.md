@@ -168,6 +168,34 @@ curl -fsSL https://raw.githubusercontent.com/feed-mob/fm-mcp-servers/main/script
 ```
 
 
+### Upgrading an existing npm or Yarn Classic installation
+
+Install the new CLI version in the consumer project and commit its updated lockfile. The CLIs require Express 5.3 or later in the 5.x line because Express 5.3 requires `proxy-addr@^2.0.8`. Check the resolved tree after the upgrade, especially when the host also depends on Express or defines npm overrides.
+
+```bash
+npm ls express proxy-addr --all
+```
+
+If a vulnerable copy remains, `npm explain proxy-addr` identifies its parent. Update that parent or the consumer's conflicting pin, regenerate the consumer lock, and verify with `npm ci`. For an `npx` deployment, check the package version and dependency tree in the cache or image that launches the CLI.
+
+Yarn Classic can retain separate Express versions after a CLI upgrade. Run `yarn why proxy-addr` in the consumer project. If its CLI still resolves `2.0.7`, add a resolution for the installed CLI to the consumer's `package.json`. For Impact Radius, use the following entry.
+
+```json
+{
+  "resolutions": {
+    "@feedmob/impact-radius-reporting/**/proxy-addr": "^2.0.8"
+  }
+}
+```
+
+Run `yarn install` and inspect `yarn why proxy-addr` again. The CLI-scoped resolution covers the CLI's dependency tree. A host with its own `express@4.22.3` can still retain `proxy-addr@2.0.7` under Express 4. Its `~2.0.7` range accepts `2.0.8`.
+
+If another parent retains `2.0.7`, check its declared range. When every parent accepts `2.0.8`, replace the CLI-scoped entry with `"proxy-addr": "2.0.8"` in the consumer's `resolutions`. If a parent requires an incompatible version, upgrade that parent before applying a consumer-wide resolution.
+
+Run `yarn install` to update the lock. Verify a clean install with `yarn install --frozen-lockfile` and run `yarn why proxy-addr` to confirm every affected path resolves to a patched version. Commit the consumer's `package.json` and `yarn.lock` together.
+
+For IPLocate and GitHub Issues, also run `yarn why form-data`. If the old Axios dependency still resolves `form-data@4.0.5`, add `"@feedmob/iplocate/**/form-data": "4.0.6"` or `"@feedmob/github-issues/**/form-data": "4.0.6"` for the affected CLI. Update the lock, verify a frozen install, and check `yarn why form-data` again. If a different package owns a remaining vulnerable copy, update that parent separately.
+
 ## 🤝 Contributing
 
 We welcome contributions! Please feel free to submit a Pull Request.

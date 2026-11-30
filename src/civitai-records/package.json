@@ -1,6 +1,6 @@
 {
   "name": "@feedmob/civitai-records",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "FeedMob FastMCP server scaffold for Civitai record utilities.",
   "main": "dist/server.js",
   "bin": "dist/server.js",
@@ -25,6 +25,7 @@
     "@modelcontextprotocol/sdk": "^1.19.1",
     "@prisma/client": "^6.18.0",
     "dotenv": "^17.2.3",
+    "express": "^5.3.0",
     "fastmcp": "^3.25.4",
     "prisma": "^6.18.0",
     "zod": "^3.25.76"

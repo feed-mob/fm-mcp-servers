@@ -1,6 +1,6 @@
 {
   "name": "@feedmob/appsamurai-reporting",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "MCP Server for AppSamurai Campaign Spend API",
   "main": "dist/index.js",
   "type": "module",
@@ -26,8 +26,9 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.7.0",
-    "axios": "^1.7.2",
+    "axios": "^1.21.1",
     "dotenv": "^16.4.5",
+    "express": "^5.3.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

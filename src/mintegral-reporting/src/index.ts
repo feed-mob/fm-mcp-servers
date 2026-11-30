@@ -12,7 +12,7 @@ dotenv.config();
 // ============= Server Setup =============
 const server = new McpServer({
   name: "mintegral-reporting",
-  version: "0.0.6"
+  version: "0.0.7"
 });
 
 // ============= Mintegral Implementation =============

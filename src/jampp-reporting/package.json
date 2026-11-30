@@ -1,6 +1,6 @@
 {
   "name": "@feedmob/jampp-reporting",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "MCP server for Jampp API",
   "main": "dist/index.js",
   "author": "FeedMob",
@@ -31,6 +31,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.6.1",
     "dotenv": "^16.4.7",
+    "express": "^5.3.0",
     "node-fetch": "^2.7.0",
     "zod": "^3.24.2"
   },
