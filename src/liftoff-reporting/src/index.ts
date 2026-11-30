@@ -22,7 +22,7 @@ if (!LIFTOFF_API_KEY || !LIFTOFF_API_SECRET) {
 // Create server instance
 const server = new McpServer({
   name: "liftoff-reporting",
-  version: "0.0.5", // Updated version
+  version: "0.0.6",
   capabilities: {
     tools: {}, // Only tools capability needed for now
   },
@@ -61,10 +61,6 @@ async function makeLiftoffApiRequest(
       data: data,     // POST request body
       timeout: 60000, // 60 second timeout for potentially long reports
     });
-    // For data download, response might not be JSON if format=csv
-    if (endpoint.endsWith('/data') && response.headers['content-type']?.includes('text/csv')) {
-        return response.data; // Return raw CSV string
-    }
     return response.data;
   } catch (error: unknown) {
     console.error(`Error making Liftoff API request to ${method.toUpperCase()} ${url}:`, error);
