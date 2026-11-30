@@ -5,6 +5,8 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { registerClickUrlPricesTool } from "./tools/click-url-prices.js";
 import { registerBideaseReportsTool } from "./tools/bidease-reports.js";
+import { registerCreativeReportsTools } from "./tools/creative-reports.js";
+import { registerIronsourceAuraReportsTools } from "./tools/ironsource-aura-reports.js";
 import { registerDirectSpendRequestsTool } from "./tools/direct-spend-requests.js";
 import { registerClickUrlsTool } from "./tools/click-urls.js";
 import { registerClientReportRequestsTools } from "./tools/client-report-requests.js";
@@ -23,6 +25,8 @@ const server = new McpServer({
 
 registerClickUrlPricesTool(server);
 registerBideaseReportsTool(server);
+registerCreativeReportsTools(server);
+registerIronsourceAuraReportsTools(server);
 registerDirectSpendRequestsTool(server);
 registerClickUrlsTool(server);
 registerClientReportRequestsTools(server);
