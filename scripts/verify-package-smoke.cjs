@@ -27,7 +27,7 @@ const fixtureEnv = {
 
 async function smokeMcp(bin) {
   const env = { PATH: process.env.PATH };
-  for (const key of fixtureEnv[basename(process.cwd())] ?? []) {
+  for (const key of fixtureEnv[process.argv[2] ?? basename(process.cwd())] ?? []) {
     env[key] = key.endsWith('_URL') ? 'https://example.invalid' : 'dependency-ci';
   }
   const child = spawn(process.execPath, [bin], { env, stdio: ['pipe', 'pipe', 'inherit'] });
