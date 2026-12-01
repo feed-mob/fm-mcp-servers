@@ -10,7 +10,7 @@ dotenv.config();
 
 const server = new McpServer({
   name: "Jampp MCP Server",
-  version: "0.1.8"
+  version: "0.1.9"
 });
 
 const AUTH_URL = "https://auth.jampp.com/v1/oauth/token";

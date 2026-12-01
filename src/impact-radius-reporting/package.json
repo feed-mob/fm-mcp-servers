@@ -1,6 +1,6 @@
 {
   "name": "@feedmob/impact-radius-reporting",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "MCP server for Impact Radius Reporting",
   "main": "dist/index.js",
   "author": "FeedMob",
@@ -33,6 +33,7 @@
     "@modelcontextprotocol/sdk": "^1.7.0",
     "@types/node": "^20.11.24",
     "axios": "^1.21.1",
+    "cross-spawn": "^7.1.2",
     "dotenv": "^16.4.5",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.2",

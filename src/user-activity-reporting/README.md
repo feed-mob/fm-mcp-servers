@@ -58,16 +58,13 @@ npm run build    # Compile to dist/
 
 ### Publishing the security release
 
-An npm maintainer of `@feedmob/user-activity-reporting` must publish this package manually. Merging to `main` does not update the `npx` installation below. From `src/user-activity-reporting` in a clean checkout of the merged release commit, confirm `0.0.5` is unused with `npm view @feedmob/user-activity-reporting versions --json`. Then run:
+Changes to this package on `main` trigger the shared Publish Reporting Packages workflow. To verify a release, compare the version on npm with the merged `package.json`.
 
 ```bash
-npm ci
-npm run build
-npm pack --dry-run
-npm publish --access public
+npm view @feedmob/user-activity-reporting@latest version
 ```
 
-Verify `npm view @feedmob/user-activity-reporting@latest version` returns `0.0.5`. In an existing consumer project, install `@feedmob/user-activity-reporting@0.0.5` and use `npm ls express proxy-addr --all` to confirm the CLI resolves Express 5.3 or later in the 5.x line and patched `proxy-addr` (2.0.8 or later in the 2.x line).
+In an existing consumer project, install the released version, run `npm ci`, and check `npm ls express proxy-addr cross-spawn --all`. The CLI uses Express 5.3 or later in the 5.x line, `proxy-addr` 2.0.8 or later in the 2.x line, and `cross-spawn` 7.1.2 or later in the 7.x line.
 
 ### Client setup
 

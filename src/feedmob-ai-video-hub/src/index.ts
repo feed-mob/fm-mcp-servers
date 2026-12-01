@@ -133,7 +133,7 @@ async function uploadFile(filePath: string): Promise<UploadResponse> {
 // Create MCP Server
 const server = new FastMCP({
   name: "feedmob-ai-video-hub",
-  version: "1.0.6",
+  version: "1.0.7",
 });
 
 // Tool: list_ai_videos

@@ -25,7 +25,7 @@ const fixtureEnv = {
   'work-journals': ['API_URL', 'API_TOKEN'],
 };
 
-async function smokeMcp(bin) {
+async function smokeMcp(bin, expectedVersion) {
   const env = { PATH: process.env.PATH };
   for (const key of fixtureEnv[process.argv[2] ?? basename(process.cwd())] ?? []) {
     env[key] = key.endsWith('_URL') ? 'https://example.invalid' : 'dependency-ci';
@@ -50,6 +50,7 @@ async function smokeMcp(bin) {
       const response = JSON.parse(line);
       if (response.id === 1) {
         assert.ok(response.result?.serverInfo?.name, line);
+        assert.equal(response.result.serverInfo.version, expectedVersion);
         send({ method: 'notifications/initialized' });
         send({ id: 2, method: 'tools/list' });
       } else if (response.id === 2) {
@@ -78,7 +79,7 @@ async function main() {
     }
   } else {
     const bins = typeof manifest.bin === 'string' ? [manifest.bin] : Object.values(manifest.bin ?? {});
-    for (const bin of bins) await smokeMcp(bin);
+    for (const bin of bins) await smokeMcp(bin, manifest.version);
   }
 }
 
