@@ -56,18 +56,13 @@ npm run build    # Compile to dist/
 
 ## MCP Configuration
 
-### Publishing the security release
+### Publishing to npm
 
-An npm maintainer of `@feedmob/user-activity-reporting` must publish this package manually. Merging to `main` does not update the `npx` installation below. From `src/user-activity-reporting` in a clean checkout of the merged release commit, confirm `0.0.5` is unused with `npm view @feedmob/user-activity-reporting versions --json`. Then run:
+The [Publish User Activity Reporting Package workflow](../../.github/workflows/publish-user-activity-reporting.yml) runs when this package or its workflow changes on `main`. It publishes the version in `package.json` if it is new to npm. To retry a release, run the workflow manually from `main`.
 
-```bash
-npm ci
-npm run build
-npm pack --dry-run
-npm publish --access public
-```
+Before the first automated release, an npm package maintainer must add a [GitHub Actions trusted publisher](https://docs.npmjs.com/trusted-publishers/#for-github-actions) in the settings for `@feedmob/user-activity-reporting`. Set the organization to `feed-mob`, the repository to `fm-mcp-servers`, and the workflow filename to `publish-user-activity-reporting.yml`. Enable **Allow npm publish** and leave the environment field empty. After saving the configuration, run the workflow from `main` if the initial run has already finished.
 
-Verify `npm view @feedmob/user-activity-reporting@latest version` returns `0.0.5`. In an existing consumer project, install `@feedmob/user-activity-reporting@0.0.5` and use `npm ls express proxy-addr --all` to confirm the CLI resolves Express 5.3 or later in the 5.x line and patched `proxy-addr` (2.0.8 or later in the 2.x line).
+For the `0.0.5` security release, verify that `npm view @feedmob/user-activity-reporting@latest version` returns `0.0.5`. In an existing consumer project, install `@feedmob/user-activity-reporting@0.0.5` and run `npm ls express proxy-addr --all` to confirm Express 5.3 or later in the 5.x line and `proxy-addr` 2.0.8 or later in the 2.x line.
 
 ### Client setup
 
