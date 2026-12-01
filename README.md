@@ -173,7 +173,7 @@ curl -fsSL https://raw.githubusercontent.com/feed-mob/fm-mcp-servers/main/script
 Install the new CLI version in the consumer project and commit its updated lockfile. The CLIs require Express 5.3 or later in the 5.x line because Express 5.3 requires `proxy-addr@^2.0.8`. Check the resolved tree after the upgrade, especially when the host also depends on Express or defines npm overrides.
 
 ```bash
-npm ls express proxy-addr --all
+npm ls express proxy-addr cross-spawn --all
 ```
 
 If a vulnerable copy remains, `npm explain proxy-addr` identifies its parent. Update that parent or the consumer's conflicting pin, regenerate the consumer lock, and verify with `npm ci`. For an `npx` deployment, check the package version and dependency tree in the cache or image that launches the CLI.
@@ -195,6 +195,8 @@ If another parent retains `2.0.7`, check its declared range. When every parent a
 Run `yarn install` to update the lock. Verify a clean install with `yarn install --frozen-lockfile` and run `yarn why proxy-addr` to confirm every affected path resolves to a patched version. Commit the consumer's `package.json` and `yarn.lock` together.
 
 For IPLocate and GitHub Issues, also run `yarn why form-data`. If the old Axios dependency still resolves `form-data@4.0.5`, add `"@feedmob/iplocate/**/form-data": "4.0.6"` or `"@feedmob/github-issues/**/form-data": "4.0.6"` for the affected CLI. Update the lock, verify a frozen install, and check `yarn why form-data` again. If a different package owns a remaining vulnerable copy, update that parent separately.
+
+For `cross-spawn`, check every copy used by the CLI. Yarn Classic can keep `7.0.6` for the MCP SDK alongside the CLI’s patched copy. For Impact Radius, add `"@feedmob/impact-radius-reporting/**/cross-spawn": "^7.1.2"` to the consumer’s `resolutions` if this happens. Substitute the installed package name for other CLIs. Run `yarn install`, commit the updated manifest and lock, and confirm `yarn install --frozen-lockfile` and `yarn why cross-spawn` show a patched tree. For npm, use `npm explain cross-spawn` to identify any host dependency or override that still selects an affected version. [GitHub advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
 
 ## 🤝 Contributing
 

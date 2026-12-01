@@ -1,6 +1,6 @@
 {
   "name": "@feedmob/ai-video-hub",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "FeedMob AI Video Hub MCP Server",
   "type": "module",
   "main": "dist/index.js",
@@ -19,6 +19,7 @@
     "README.md"
   ],
   "dependencies": {
+    "cross-spawn": "^7.1.2",
     "express": "^5.3.0",
     "fastmcp": "1.21.0",
     "@modelcontextprotocol/sdk": "1.6.0",

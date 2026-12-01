@@ -1,6 +1,6 @@
 {
   "name": "@feedmob/user-activity-reporting",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "MCP server for querying client contacts, Slack messages, and HubSpot tickets",
   "type": "module",
   "main": "dist/index.js",
@@ -31,6 +31,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
+    "cross-spawn": "^7.1.2",
     "express": "^5.3.0",
     "zod": "^3.24.2",
     "jsonwebtoken": "^9.0.2",

@@ -1,6 +1,6 @@
 {
   "name": "@feedmob/sensor-tower-reporting",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "MCP server for sensor-tower API",
   "main": "dist/index.js",
   "author": "FeedMob",
@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.7.0",
+    "cross-spawn": "^7.1.2",
     "dotenv": "^16.4.7",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.2",
