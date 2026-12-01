@@ -3,6 +3,7 @@ const { existsSync, readFileSync, readdirSync } = require('node:fs');
 const { join } = require('node:path');
 
 const advisories = new Map([
+  ['cross-spawn', ['GHSA-ghv9-86vm-4v8m', '<6.0.7 || >=7.0.0 <7.1.0']],
   ['proxy-addr', ['GHSA-jqcg-44mw-7w3h', '>=1.1.0 <2.0.8']],
   ['form-data', ['GHSA-fjxv-7rqg-78g4 / GHSA-hmw2-7cc7-3qxx', '<2.5.6 || >=3.0.0 <3.0.5 || >=4.0.0 <4.0.6']],
 ]);

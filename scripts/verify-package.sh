@@ -19,7 +19,7 @@ verify_consumer_upgrade() (
   cd "$scratch/consumer"
   node -p 'JSON.stringify({private: true, allowScripts: {[`file:../${process.argv[1]}`]: true}})' "$current" > package.json
   if node -e 'process.exit(require(process.argv[1]).bin ? 0 : 1)' "$package_dir/package.json"; then
-    npm pkg set overrides.express=5.1.0 overrides.proxy-addr=2.0.7
+    npm pkg set overrides.express=5.1.0 overrides.proxy-addr=2.0.7 overrides.cross-spawn=7.0.6
     case "$package" in
       iplocate)
         previous="$name@0.0.4"
@@ -50,6 +50,27 @@ verify_consumer_upgrade() (
   "${smoke[@]}" "$package"
 )
 
+verify_yarn_consumer_upgrade() (
+  local package_dir=$PWD
+  local scratch archive
+  scratch=$(mktemp -d)
+  trap 'rm -rf -- "$scratch"' EXIT
+  archive=$(npm pack --ignore-scripts --silent --pack-destination "$scratch" "$package_dir")
+  cd "$scratch"
+  echo '{"private":true,"dependencies":{"@feedmob/impact-radius-reporting":"0.0.4"},"resolutions":{"cross-spawn":"7.0.6"}}' > package.json
+  yarn install --ignore-scripts --non-interactive
+  node -e 'require("node:assert/strict").equal(require("cross-spawn/package.json").version, "7.0.6")'
+  npm pkg delete resolutions
+  npm pkg set "dependencies.@feedmob/impact-radius-reporting=file:./$archive" 'resolutions.@feedmob/impact-radius-reporting/**/cross-spawn=^7.1.2'
+  yarn install --ignore-scripts --non-interactive
+  "${check[@]}" yarn-lock yarn.lock
+  rm -rf -- "$scratch/node_modules"
+  yarn install --frozen-lockfile --ignore-scripts --non-interactive
+  "${check[@]}" installed node_modules
+  cd node_modules/@feedmob/impact-radius-reporting
+  "${smoke[@]}" "$package"
+)
+
 case "$manager" in
   npm)
     "${check[@]}" npm-lock package-lock.json
@@ -77,6 +98,7 @@ case "$manager" in
     sha256sum --check <<< "$lock_hash"
     "${check[@]}" installed node_modules
     yarn build
+    if [[ "$package" == impact-radius-reporting ]]; then verify_yarn_consumer_upgrade; fi
     ;;
   *) echo "Unknown package manager: $manager" >&2; exit 1 ;;
 esac
