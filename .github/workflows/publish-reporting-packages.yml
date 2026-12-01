@@ -23,6 +23,7 @@ on:
       - 'src/femini-reporting/**'
       - 'src/sensor-tower-reporting/**'
       - 'src/impact-radius-reporting/**'
+      - 'src/user-activity-reporting/**'
 
   workflow_dispatch:
     inputs:
@@ -49,6 +50,7 @@ on:
           - rtb-house
           - femini
           - impact-radius
+          - user-activity
 jobs:
   detect-changes:
     runs-on: ubuntu-latest
@@ -127,6 +129,9 @@ jobs:
             fi
             if echo "$CHANGED_FILES" | grep -q "src/impact-radius-reporting/"; then
               JSON_ARRAY=$(echo $JSON_ARRAY | jq -c '. += ["impact-radius"]')
+            fi
+            if echo "$CHANGED_FILES" | grep -q "src/user-activity-reporting/"; then
+              JSON_ARRAY=$(echo $JSON_ARRAY | jq -c '. += ["user-activity"]')
             fi
             # Generate the matrix output with proper JSON formatting
             echo "matrix={\"package\":$JSON_ARRAY}" >> $GITHUB_OUTPUT
