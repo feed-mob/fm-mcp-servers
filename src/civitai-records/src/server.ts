@@ -19,7 +19,7 @@ import { civitaiMediaEngagementPrompt } from "./prompts/civitaiMediaEngagement.j
 
 const server = new FastMCP({
   name: "feedmob-civitai-records",
-  version: "0.1.17",
+  version: "0.1.18",
 });
 
 server.addPrompt(recordCivitaiWorkflowPrompt);

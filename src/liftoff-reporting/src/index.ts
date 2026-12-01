@@ -22,7 +22,7 @@ if (!LIFTOFF_API_KEY || !LIFTOFF_API_SECRET) {
 // Create server instance
 const server = new McpServer({
   name: "liftoff-reporting",
-  version: "0.0.6",
+  version: "0.0.7",
   capabilities: {
     tools: {}, // Only tools capability needed for now
   },

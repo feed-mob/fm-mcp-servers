@@ -22,7 +22,7 @@ const deprecatedDescription = (description: string): string =>
 
 const server = new McpServer({
   name: "Sensor Tower Reporting MCP Server",
-  version: "0.1.9"
+  version: "0.1.10"
 }, {
   instructions: DEPRECATION_NOTICE
 });

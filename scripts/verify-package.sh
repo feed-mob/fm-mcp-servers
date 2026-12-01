@@ -57,6 +57,7 @@ verify_yarn_consumer_upgrade() (
   trap 'rm -rf -- "$scratch"' EXIT
   archive=$(npm pack --ignore-scripts --silent --pack-destination "$scratch" "$package_dir")
   cd "$scratch"
+  export YARN_CACHE_FOLDER="$scratch/cache"
   echo '{"private":true,"dependencies":{"@feedmob/impact-radius-reporting":"0.0.4"},"resolutions":{"cross-spawn":"7.0.6"}}' > package.json
   yarn install --ignore-scripts --non-interactive
   node -e 'require("node:assert/strict").equal(require("cross-spawn/package.json").version, "7.0.6")'

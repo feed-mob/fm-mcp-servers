@@ -8,7 +8,7 @@ import { lookupIP, batchLookup, fraudCheck, batchFraudCheck, getUsageStats, refr
 // Create server instance
 const server = new McpServer({
   name: "iplocate",
-  version: "0.0.5"
+  version: "0.0.6"
 });
 
 // Tool Definition for Single IP Lookup
