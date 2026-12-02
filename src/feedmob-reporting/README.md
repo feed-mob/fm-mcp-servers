@@ -93,6 +93,12 @@ FeedMob Reporting stdio sends `X-FeedMob-Client: feedmob-reporting` on its
 Admin AI API requests. Admin records it under **MCP server** in the AI Usage report.
 Authentication and actor attribution continue to use the FeedMob API key.
 
+## AppsFlyer in-app event retargeting reports
+
+`get_appsflyer_in_app_events_retarget_reports` requires `start_date`, `end_date`,
+and `client_id`. Admin supports client `197` (ZipRecruiter) and `216` (DiDi).
+Validation errors from Admin appear in the MCP tool error message.
+
 ## Campaign and event mappings
 
 Version `0.0.35` adds five mapping tools matching the admin AI API:

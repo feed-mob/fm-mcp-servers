@@ -9,12 +9,12 @@ import { registerDirectSpendRequestsTool } from "./tools/direct-spend-requests.j
 import { registerClickUrlsTool } from "./tools/click-urls.js";
 import { registerClientReportRequestsTools } from "./tools/client-report-requests.js";
 import { registerMappingsTools } from "./tools/mappings.js";
-import { fetchDirectSpendsData, getInmobiReportIds, checkInmobiReportStatus, getInmobiReports, createDirectSpend, updateDirectSpend, getAppsflyerReports, getKochavaReports, getAppsflyerInAppEventsRetargetReports, getAdopsReports, getAgencyConversionMetrics, getClickUrlHistories, getPossibleFinanceSingularReports, getUserInfos, searchUserInfos, getDirectSpendRequests, getHubspotTickets, getPrivacyHawkSingularReports, getKohoFinancialSingularReports, getTextnowAdjustReports, getClients, getCampaigns, getVendors, getJamppReports, getJamppReportsGeo, getDirectSpendJobStats, previewCampaign, createCampaign, getApps, getAdopsSpendCheckReports, getAgencyConversionRecords, getSmadexReportIds, checkSmadexReportStatus, getSmadexReports, getYouappiReports, getYouappiReportsGeo, getKayzenReports, getLiftoffReportIds, checkLiftoffReportStatus, getLiftoffReports, getSamsungReports, getBeeswaxReports, getRemergeReports, getRemergeReportsGeo, getClientReportSpendReportNames, getClientReportSpends, getPubmaticReports, getPubmaticReportsGeo, getAppsflyerCohortRevenues, getAppsflyerCohortRevenuesGeo } from "./api.js";
+import { fetchDirectSpendsData, getInmobiReportIds, checkInmobiReportStatus, getInmobiReports, createDirectSpend, updateDirectSpend, getAppsflyerReports, getKochavaReports, getAppsflyerInAppEventsRetargetReports, getAdopsReports, getAgencyConversionMetrics, getClickUrlHistories, getPossibleFinanceSingularReports, getUserInfos, searchUserInfos, getDirectSpendRequests, getHubspotTickets, getClients, getCampaigns, getVendors, getJamppReports, getJamppReportsGeo, getDirectSpendJobStats, previewCampaign, createCampaign, getApps, getAdopsSpendCheckReports, getAgencyConversionRecords, getSmadexReportIds, checkSmadexReportStatus, getSmadexReports, getYouappiReports, getYouappiReportsGeo, getKayzenReports, getLiftoffReportIds, checkLiftoffReportStatus, getLiftoffReports, getSamsungReports, getBeeswaxReports, getRemergeReports, getRemergeReportsGeo, getClientReportSpendReportNames, getClientReportSpends, getPubmaticReports, getPubmaticReportsGeo, getAppsflyerCohortRevenues, getAppsflyerCohortRevenuesGeo } from "./api.js";
 
 // Create server instance
 const server = new McpServer({
   name: "feedmob-reporting",
-  version: "0.0.37",
+  version: "0.0.38",
   capabilities: {
     tools: {},
     prompts: {},
@@ -426,7 +426,7 @@ server.tool(
   "get_appsflyer_in_app_events_retarget_reports",
   "Get AppsFlyer in-app events retarget reports by date range. Requires client_id. ⚠️ Use 'feedmob-reporting-skills' skill for cross-platform analysis workflows.",
   {
-    client_id: z.number().describe("Client ID (required)"),
+    client_id: z.number().describe("Client ID (required). Supported IDs are 197 (ZipRecruiter) and 216 (DiDi)."),
     start_date: z.string().describe("Start date in YYYY-MM-DD format"),
     end_date: z.string().describe("End date in YYYY-MM-DD format"),
   },
@@ -699,123 +699,6 @@ server.tool(
       console.error("Error in get_hubspot_tickets tool:", errorMessage);
       return {
         content: [{ type: "text", text: `Error fetching HubSpot tickets: ${errorMessage}` }],
-        isError: true,
-      };
-    }
-  }
-);
-
-// Tool Definition for Getting Privacy Hawk Singular Reports
-server.tool(
-  "get_privacy_hawk_singular_reports",
-  "Get Privacy Hawk Singular API reports data via FeedMob API. ⚠️ Use 'feedmob-reporting-skills' skill for cross-platform analysis workflows.",
-  {
-    start_date: z.string().describe("Start date in YYYY-MM-DD format"),
-    end_date: z.string().describe("End date in YYYY-MM-DD format"),
-  },
-  async (params) => {
-    try {
-      const data = await getPrivacyHawkSingularReports(
-        params.start_date,
-        params.end_date
-      );
-      const formattedData = JSON.stringify(data, null, 2);
-
-      let responseText = `Privacy Hawk Singular reports data:\n\`\`\`json\n${formattedData}\n\`\`\``;
-
-      if (data.csv_file_path) {
-        responseText += `\n\nCSV file saved to: ${data.csv_file_path}`;
-      }
-
-      return {
-        content: [{
-          type: "text",
-          text: responseText,
-        }],
-      };
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "An unknown error occurred while fetching Privacy Hawk Singular reports.";
-      console.error("Error in get_privacy_hawk_singular_reports tool:", errorMessage);
-      return {
-        content: [{ type: "text", text: `Error fetching Privacy Hawk Singular reports: ${errorMessage}` }],
-        isError: true,
-      };
-    }
-  }
-);
-
-// Tool Definition for Getting Koho Financial Singular Reports
-server.tool(
-  "get_koho_financial_singular_reports",
-  "Get Koho Financial Singular API reports data via FeedMob API. ⚠️ Use 'feedmob-reporting-skills' skill for cross-platform analysis workflows.",
-  {
-    start_date: z.string().describe("Start date in YYYY-MM-DD format"),
-    end_date: z.string().describe("End date in YYYY-MM-DD format"),
-  },
-  async (params) => {
-    try {
-      const data = await getKohoFinancialSingularReports(
-        params.start_date,
-        params.end_date
-      );
-      const formattedData = JSON.stringify(data, null, 2);
-
-      let responseText = `Koho Financial Singular reports data:\n\`\`\`json\n${formattedData}\n\`\`\``;
-
-      if (data.csv_file_path) {
-        responseText += `\n\nCSV file saved to: ${data.csv_file_path}`;
-      }
-
-      return {
-        content: [{
-          type: "text",
-          text: responseText,
-        }],
-      };
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "An unknown error occurred while fetching Koho Financial Singular reports.";
-      console.error("Error in get_koho_financial_singular_reports tool:", errorMessage);
-      return {
-        content: [{ type: "text", text: `Error fetching Koho Financial Singular reports: ${errorMessage}` }],
-        isError: true,
-      };
-    }
-  }
-);
-
-// Tool Definition for Getting TextNow Adjust Reports
-server.tool(
-  "get_textnow_adjust_reports",
-  "Get TextNow Adjust reports data via FeedMob API. ⚠️ Use 'feedmob-reporting-skills' skill for cross-platform analysis workflows.",
-  {
-    start_date: z.string().describe("Start date in YYYY-MM-DD format"),
-    end_date: z.string().describe("End date in YYYY-MM-DD format"),
-  },
-  async (params) => {
-    try {
-      const data = await getTextnowAdjustReports(
-        params.start_date,
-        params.end_date
-      );
-      const formattedData = JSON.stringify(data, null, 2);
-
-      let responseText = `TextNow Adjust reports data:\n\`\`\`json\n${formattedData}\n\`\`\``;
-
-      if (data.csv_file_path) {
-        responseText += `\n\nCSV file saved to: ${data.csv_file_path}`;
-      }
-
-      return {
-        content: [{
-          type: "text",
-          text: responseText,
-        }],
-      };
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "An unknown error occurred while fetching TextNow Adjust reports.";
-      console.error("Error in get_textnow_adjust_reports tool:", errorMessage);
-      return {
-        content: [{ type: "text", text: `Error fetching TextNow Adjust reports: ${errorMessage}` }],
         isError: true,
       };
     }
