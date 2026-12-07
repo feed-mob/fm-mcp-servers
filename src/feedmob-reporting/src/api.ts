@@ -1230,150 +1230,6 @@ export async function getHubspotTickets(
   }
 }
 
-export async function getPrivacyHawkSingularReports(
-  start_date: string,
-  end_date: string
-): Promise<any> {
-  const urlObj = new URL(`${FEEDMOB_API_BASE}/ai/api/privacy_hawk_singular_api_reports`);
-
-  // Add required parameters
-  urlObj.searchParams.append('start_date', start_date);
-  urlObj.searchParams.append('end_date', end_date);
-
-  const url = urlObj.toString();
-
-  try {
-    const response = await axios.get(url, {
-      headers: adminApiHeaders(),
-      timeout: 30000,
-    });
-
-    const responseData = response.data;
-
-    // Save data to CSV if status is 200 and data array exists
-    if (responseData.status === 200 && responseData.data && Array.isArray(responseData.data)) {
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const filename = `privacy_hawk_singular_reports_${start_date}_to_${end_date}_${timestamp}.csv`;
-      const csvFilePath = saveDataToCsv(responseData.data, filename);
-      responseData.csv_file_path = csvFilePath;
-    }
-
-    return responseData;
-  } catch (error: unknown) {
-    console.error("Error fetching Privacy Hawk Singular reports:", error);
-    if (error && typeof error === 'object' && 'response' in error) {
-      const err = error as Record<string, any>;
-      const status = err.response?.status;
-      if (status === 401) {
-        throw new Error('FeedMob API request failed: Unauthorized (Invalid API Key or Token)');
-      } else if (status === 400) {
-        throw new Error('FeedMob API request failed: Bad Request');
-      } else if (status === 404) {
-        throw new Error('FeedMob API request failed: Not Found');
-      } else {
-        throw new Error(`FeedMob API request failed: ${status || 'Unknown error'}`);
-      }
-    }
-    throw new Error('Failed to fetch Privacy Hawk Singular reports');
-  }
-}
-
-export async function getKohoFinancialSingularReports(
-  start_date: string,
-  end_date: string
-): Promise<any> {
-  const urlObj = new URL(`${FEEDMOB_API_BASE}/ai/api/koho_financial_singular_api_reports`);
-
-  // Add required parameters
-  urlObj.searchParams.append('start_date', start_date);
-  urlObj.searchParams.append('end_date', end_date);
-
-  const url = urlObj.toString();
-
-  try {
-    const response = await axios.get(url, {
-      headers: adminApiHeaders(),
-      timeout: 30000,
-    });
-
-    const responseData = response.data;
-
-    // Save data to CSV if status is 200 and data array exists
-    if (responseData.status === 200 && responseData.data && Array.isArray(responseData.data)) {
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const filename = `koho_financial_singular_reports_${start_date}_to_${end_date}_${timestamp}.csv`;
-      const csvFilePath = saveDataToCsv(responseData.data, filename);
-      responseData.csv_file_path = csvFilePath;
-    }
-
-    return responseData;
-  } catch (error: unknown) {
-    console.error("Error fetching Koho Financial Singular reports:", error);
-    if (error && typeof error === 'object' && 'response' in error) {
-      const err = error as Record<string, any>;
-      const status = err.response?.status;
-      if (status === 401) {
-        throw new Error('FeedMob API request failed: Unauthorized (Invalid API Key or Token)');
-      } else if (status === 400) {
-        throw new Error('FeedMob API request failed: Bad Request');
-      } else if (status === 404) {
-        throw new Error('FeedMob API request failed: Not Found');
-      } else {
-        throw new Error(`FeedMob API request failed: ${status || 'Unknown error'}`);
-      }
-    }
-    throw new Error('Failed to fetch Koho Financial Singular reports');
-  }
-}
-
-export async function getTextnowAdjustReports(
-  start_date: string,
-  end_date: string
-): Promise<any> {
-  const urlObj = new URL(`${FEEDMOB_API_BASE}/ai/api/textnow_adjust_reports`);
-
-  // Add required parameters
-  urlObj.searchParams.append('start_date', start_date);
-  urlObj.searchParams.append('end_date', end_date);
-
-  const url = urlObj.toString();
-
-  try {
-    const response = await axios.get(url, {
-      headers: adminApiHeaders(),
-      timeout: 30000,
-    });
-
-    const responseData = response.data;
-
-    // Save data to CSV if status is 200 and data array exists
-    if (responseData.status === 200 && responseData.data && Array.isArray(responseData.data)) {
-      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const filename = `textnow_adjust_reports_${start_date}_to_${end_date}_${timestamp}.csv`;
-      const csvFilePath = saveDataToCsv(responseData.data, filename);
-      responseData.csv_file_path = csvFilePath;
-    }
-
-    return responseData;
-  } catch (error: unknown) {
-    console.error("Error fetching TextNow Adjust reports:", error);
-    if (error && typeof error === 'object' && 'response' in error) {
-      const err = error as Record<string, any>;
-      const status = err.response?.status;
-      if (status === 401) {
-        throw new Error('FeedMob API request failed: Unauthorized (Invalid API Key or Token)');
-      } else if (status === 400) {
-        throw new Error('FeedMob API request failed: Bad Request');
-      } else if (status === 404) {
-        throw new Error('FeedMob API request failed: Not Found');
-      } else {
-        throw new Error(`FeedMob API request failed: ${status || 'Unknown error'}`);
-      }
-    }
-    throw new Error('Failed to fetch TextNow Adjust reports');
-  }
-}
-
 export interface ClickUrlsResponse {
   status: number;
   data: Record<string, unknown>[];
@@ -2831,14 +2687,13 @@ export async function getAppsflyerInAppEventsRetargetReports(
 
     return responseData;
   } catch (error: unknown) {
-    console.error("Error fetching AppsFlyer in-app events retarget reports:", error);
-    if (error && typeof error === 'object' && 'response' in error) {
-      const err = error as Record<string, any>;
-      const status = err.response?.status;
+    if (axios.isAxiosError<{ error?: unknown }>(error) && error.response) {
+      const { status, data } = error.response;
       if (status === 401) {
         throw new Error('FeedMob API request failed: Unauthorized (Invalid API Key or Token)');
       } else if (status === 400) {
-        throw new Error('FeedMob API request failed: Bad Request');
+        const detail = typeof data?.error === 'string' && data.error.trim() ? `: ${data.error}` : '';
+        throw new Error(`FeedMob API request failed: Bad Request${detail}`);
       } else if (status === 404) {
         throw new Error('FeedMob API request failed: Not Found');
       } else {
