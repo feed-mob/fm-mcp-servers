@@ -227,6 +227,21 @@ All five tools use the existing `FEEDMOB_KEY`, `FEEDMOB_SECRET` and
 `FEEDMOB_API_BASE`; no new environment variables are required. `npm test` covers
 MCP discovery, validation and mocked HTTP requests without live API writes.
 
+## Beeswax (FreeWheel) reports
+
+Version `0.0.39` adds the optional `query_timezone` parameter to
+`get_beeswax_reports` (`GET /ai/api/beeswax_reports`). The API defaults to
+`UTC` when the parameter is omitted. Use `America/New_York` for US Eastern
+calendar days, including daylight saving time. Both dates are inclusive.
+
+```json
+{
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-12",
+  "query_timezone": "America/New_York"
+}
+```
+
 ## Bidease reports
 
 Version `0.0.28` adds `get_bidease_reports`, calling `GET /ai/api/bidease_reports`.

@@ -2761,11 +2761,15 @@ export async function getBideaseReports(
 
 export async function getBeeswaxReports(
   start_date: string,
-  end_date: string
+  end_date: string,
+  queryTimezone?: "UTC" | "America/New_York"
 ): Promise<any> {
   const urlObj = new URL(`${FEEDMOB_API_BASE}/ai/api/beeswax_reports`);
   urlObj.searchParams.append('start_date', start_date);
   urlObj.searchParams.append('end_date', end_date);
+  if (queryTimezone !== undefined) {
+    urlObj.searchParams.set("query_timezone", queryTimezone);
+  }
 
   const url = urlObj.toString();
 

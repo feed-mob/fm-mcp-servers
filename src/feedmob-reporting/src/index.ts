@@ -14,7 +14,7 @@ import { fetchDirectSpendsData, getInmobiReportIds, checkInmobiReportStatus, get
 // Create server instance
 const server = new McpServer({
   name: "feedmob-reporting",
-  version: "0.0.38",
+  version: "0.0.39",
   capabilities: {
     tools: {},
     prompts: {},
@@ -1468,16 +1468,19 @@ server.tool(
 // Tool Definition for Beeswax Reports
 server.tool(
   "get_beeswax_reports",
-  "Get Beeswax spend reports by date range and compare API spend against FeedMob direct net spend. ⚠️ Use 'feedmob-reporting-skills' skill for cross-platform analysis workflows.",
+  "Get Beeswax (FreeWheel) spend reports by date range and compare API spend against FeedMob direct net spend. ⚠️ Use 'feedmob-reporting-skills' skill for cross-platform analysis workflows.",
   {
     start_date: z.string().describe("Start date in YYYY-MM-DD format"),
     end_date: z.string().describe("End date in YYYY-MM-DD format"),
+    query_timezone: z.enum(["UTC", "America/New_York"]).optional()
+      .describe("Time zone for daily reports (default UTC). Use America/New_York for US Eastern time with daylight saving."),
   },
   async (params) => {
     try {
       const data = await getBeeswaxReports(
         params.start_date,
-        params.end_date
+        params.end_date,
+        params.query_timezone
       );
       const formattedData = JSON.stringify(data, null, 2);
 
